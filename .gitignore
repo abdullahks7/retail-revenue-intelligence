@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+.DS_Store
+coverage
+*.tsbuildinfo
+.vercel
+.netlify
+__pycache__/
+*.pyc
+.venv/
+ml/output/

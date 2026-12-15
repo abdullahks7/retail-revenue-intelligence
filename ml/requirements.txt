@@ -1,0 +1,6 @@
+pandas>=2.2
+numpy>=1.26
+statsmodels>=0.14
+scikit-learn>=1.4
+sqlalchemy>=2.0        # warehouse connectivity (Postgres / Snowflake / BigQuery dialects)
+pyarrow>=15            # fast parquet IO for intermediate tables

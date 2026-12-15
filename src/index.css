@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 247 248 250;
+  --panel: 255 255 255;
+  --subtle: 241 243 246;
+  --line: 228 231 236;
+  --fg: 15 20 25;
+  --muted: 84 94 108;
+  --faint: 128 138 152;
+  --accent: 5 150 105;
+  --accent-fg: 255 255 255;
+  --accent-soft: 209 250 229;
+  --pos: 4 120 87;
+  --neg: 200 40 50;
+  --warn: 180 110 0;
+  --shadow: 15 23 42;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 9 11 14;
+  --panel: 16 19 23;
+  --subtle: 23 27 32;
+  --line: 35 40 48;
+  --fg: 231 234 238;
+  --muted: 156 165 176;
+  --faint: 110 119 131;
+  --accent: 16 185 129;
+  --accent-fg: 3 22 15;
+  --accent-soft: 6 46 33;
+  --pos: 52 211 153;
+  --neg: 248 113 113;
+  --warn: 251 191 36;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg font-sans text-fg antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.25);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--line)) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input[type='range'] {
+  accent-color: rgb(var(--accent));
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: var(--date-icon-filter, none);
+  cursor: pointer;
+}
+.dark input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-panel shadow-card;
+  }
+  .btn {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 text-[13px] font-medium text-fg transition-colors hover:bg-subtle disabled:opacity-50;
+  }
+  .btn-accent {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-lg bg-accent px-3 text-[13px] font-semibold text-accent-fg transition hover:brightness-110;
+  }
+  .label {
+    @apply text-[11px] font-medium uppercase tracking-wider text-faint;
+  }
+  .input {
+    @apply h-8 rounded-lg border border-line bg-panel px-2.5 text-[13px] text-fg placeholder:text-faint focus:border-accent focus:outline-none;
+  }
+}
